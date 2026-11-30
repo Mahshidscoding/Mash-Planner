@@ -1,0 +1,17 @@
+# Free Supabase projects pause after about a week without use.
+# This checks in every 3 days so the planner's database stays awake.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 9 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check in with Supabase
+        run: |
+          # Same public key the planner page already uses.
+          KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJicGRqY3Npd2pueWxxb3FubmhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4NTEwMDgsImV4cCI6MjEwODQyNzAwOH0.XwuG-AOivdyO6_acwj8sBUvHqF4mzO2dSNBCVHpsfnA"
+          curl -fsS "https://bbpdjcsiwjnylqoqnnhi.supabase.co/rest/v1/planner?select=user_id&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
